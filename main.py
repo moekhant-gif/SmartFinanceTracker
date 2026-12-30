@@ -7,9 +7,17 @@ def register_user():
     print("USER REGISTRATION")
     
     username = input("Enter a username: ").strip()
-    while username == "":
+
+    while username in users or username == "":
+        if username in users:
+            print("Username is already existed. Please Try Again!") 
+        else:
+            print("Username cannot be empty!")
+
         username = input("Enter a username: ").strip()
 
+    users.append(username)
+    print(users)
 
 def display_welcome_menu():
     print("PERSONAL FINANCE MANAGER")
