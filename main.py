@@ -8,16 +8,42 @@ def register_user():
     
     username = input("Enter a username: ").strip()
 
-    while username in users or username == "":
-        if username in users:
-            print("Username is already existed. Please Try Again!") 
-        else:
+    while (
+        username == "" or any(user["username"].casefold() == username.casefold() for user in users)):
+        if username == "":
             print("Username cannot be empty!")
+        else:
+            print("Username already exists. Please try again!")
 
         username = input("Enter a username: ").strip()
 
-    users.append(username)
+    # Ask for password
+    password = ask_password()
+
+    # Create a dictionary for the new user
+    new_user = {"username": username,
+                "password": password
+                }
+    
+    # Add the dictinoary to the users list
+    users.append(new_user)
     print(users)
+
+def ask_password():
+    password = input("Enter password: ")
+    while password == "" or len(password) < 8:
+        print("Minimum 8 characters")
+        password = input("Enter password: ")
+
+    confirm_password = input("Confirm password: ")
+
+    while password != confirm_password:
+        print("Password do not match. Please try again!")
+        confirm_password = input("Confirm password: ")
+    return password
+        
+
+
 
 def display_welcome_menu():
     print("PERSONAL FINANCE MANAGER")
