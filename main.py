@@ -27,7 +27,7 @@ def register_user():
     
     # Add the dictinoary to the users list
     users.append(new_user)
-    print(users)
+    print("\nRegistration successful!")
 
 def ask_password():
     password = input("Enter password: ")
