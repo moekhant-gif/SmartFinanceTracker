@@ -1,9 +1,21 @@
+users = []
+transactions = []
+budgets = []
+current_user = None
+
+def register_user():
+    print("USER REGISTRATION")
+    
+    username = input("Enter a username: ").strip()
+    while username == "":
+        username = input("Enter a username: ").strip()
+
+
 def display_welcome_menu():
     print("PERSONAL FINANCE MANAGER")
     print("1. Register")
     print("2. Login")
     print("3. Exit")
-
 
 
 def display_main_menu():
@@ -38,7 +50,7 @@ def main():
         choice = input("Enter your choice (1-3): ").strip()
 
         if choice == "1":
-            print("\nRegistration feature coming soon")
+            register_user()
 
         elif choice == "2":
             print("\nLogin feature coming soon")
