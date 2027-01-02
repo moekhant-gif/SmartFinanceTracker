@@ -82,6 +82,17 @@ def add_income():
         except ValueError:
             print("Invalid input! Please enter numbers only.")
 
+    print("Income has been added.")
+    
+    
+def add_description():
+    """Add description"""
+    description = input("Enter a description: ").strip()
+    if description == "":
+        description = "No description"
+
+
+
 def display_welcome_menu():
     """Display welcome menu."""
     print("PERSONAL FINANCE MANAGER")
