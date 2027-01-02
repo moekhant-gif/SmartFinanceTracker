@@ -6,6 +6,7 @@ budgets = []
 current_user = None
 
 def register_user():
+    """Register new user."""
     print("USER REGISTRATION")
     
     username = input("Enter a username: ").strip()
@@ -32,6 +33,7 @@ def register_user():
     print("\nRegistration successful!")
 
 def ask_password():
+    """Create a new password."""
     password = input("Enter password: ")
     while password == "" or len(password) < 8:
         print("Minimum 8 characters")
@@ -46,6 +48,7 @@ def ask_password():
         
 
 def login_user():
+    """Allow users to login."""
     print("USER LOGIN")
     login_username = input("Enter username: ").strip()
     login_password = input("Enter password: ")
@@ -59,6 +62,7 @@ def login_user():
     return False
 
 def add_income():
+    """Add user income."""
     print("ADD INCOME")
     income_amount = float(input("Enter your income: "))
     
@@ -78,11 +82,8 @@ def add_income():
         except ValueError:
             print("Invalid input! Please enter numbers only.")
 
-    while income_amount <= 0:
-        print("Invalid Input")
-        income_amount = float(input("Enter your income: "))
-
 def display_welcome_menu():
+    """Display welcome menu."""
     print("PERSONAL FINANCE MANAGER")
     print("1. Register")
     print("2. Login")
@@ -90,7 +91,7 @@ def display_welcome_menu():
 
 
 def display_main_menu():
-
+    """Display the main menu."""
     print("1. Add Income")
     print("2. Add Expense")
     print("3. View Transactions")
@@ -100,6 +101,7 @@ def display_main_menu():
 
 
 def main_dashboard():
+    """Handle the main choosing."""
     while True:
         display_main_menu()
         choice = input("Enter your choice (1-10): ").strip()
@@ -117,6 +119,7 @@ def main_dashboard():
 
 
 def main():
+    """The main program"""
     while True:
         display_welcome_menu()
         choice = input("Enter your choice (1-3): ").strip()
