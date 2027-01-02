@@ -64,7 +64,6 @@ def login_user():
 def add_income():
     """Add user income."""
     print("ADD INCOME")
-    income_amount = float(input("Enter your income: "))
     
     while True:
         income_amount = input("Enter your income: ")
@@ -83,11 +82,11 @@ def add_income():
             print("Invalid input! Please enter numbers only.")
 
     print("Income has been added.")
-    
+    add_description()
     
 def add_description():
     """Add description"""
-    description = input("Enter a description: ").strip()
+    description = input("Enter a description (optional): ").strip()
     if description == "":
         description = "No description"
 
