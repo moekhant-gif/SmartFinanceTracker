@@ -61,7 +61,24 @@ def login_user():
 def add_income():
     print("ADD INCOME")
     income_amount = float(input("Enter your income: "))
-    while income_amount <= 0 or income_amount.isalpha() == False:
+    
+    while True:
+        income_amount = input("Enter your income: ")
+
+        try:
+            income_amount = float(income_amount)
+
+            if income_amount <= 0:
+                print("Amout must be greater than zero!")
+            elif income_amount == float("inf") or income_amount == float("-inf") or income_amount != income_amount:
+                print("Enter a finite number!")
+            else:
+                print("Valid income amount!")
+                break
+        except ValueError:
+            print("Invalid input! Please enter numbers only.")
+
+    while income_amount <= 0:
         print("Invalid Input")
         income_amount = float(input("Enter your income: "))
 
