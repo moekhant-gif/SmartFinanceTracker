@@ -58,6 +58,13 @@ def login_user():
     print("Invalid username or password!")
     return False
 
+def add_income():
+    print("ADD INCOME")
+    income_amount = float(input("Enter your income: "))
+    while income_amount <= 0 or income_amount.isalpha() == False:
+        print("Invalid Input")
+        income_amount = float(input("Enter your income: "))
+
 def display_welcome_menu():
     print("PERSONAL FINANCE MANAGER")
     print("1. Register")
@@ -78,14 +85,15 @@ def display_main_menu():
 def main_dashboard():
     while True:
         display_main_menu()
-        choice = int(input("Enter your choice (1-10): ")).strip
+        choice = input("Enter your choice (1-10): ").strip()
 
         if choice == "10":
             print("\nLogging out...")
             break
 
         elif choice in [str(i) for i in range(1,10)]:
-            print("\n This feature will be implemented soon.")
+            if choice == "1":
+                add_income()
 
         else:
             print("\nInvalid choice. Please try again.")
@@ -100,10 +108,8 @@ def main():
             register_user()
 
         elif choice == "2":
-            login_user()
-
-            # Temporary access for testing the menu
-            main_dashboard()
+            if login_user():
+                main_dashboard()
         
         elif choice == "3":
             print("\nThank you for using Personal Finance Manager!")
