@@ -1,4 +1,6 @@
-users = []
+users = [{"username": "moe", "password": "Moe12345"},
+    {"username": "john", "password": "John12345"},
+    {"username": "alice", "password": "Alice12345"}]
 transactions = []
 budgets = []
 current_user = None
@@ -43,7 +45,18 @@ def ask_password():
     return password
         
 
+def login_user():
+    print("USER LOGIN")
+    login_username = input("Enter username: ").strip()
+    login_password = input("Enter password: ")
 
+    for user in users:
+        if (user["username"].casefold() == login_username.casefold() and user["password"] == login_password): 
+            print("Login Successful!")
+            print("Welcome back,", user["username"])
+            return True
+    print("Invalid username or password!")
+    return False
 
 def display_welcome_menu():
     print("PERSONAL FINANCE MANAGER")
@@ -87,7 +100,7 @@ def main():
             register_user()
 
         elif choice == "2":
-            print("\nLogin feature coming soon")
+            login_user()
 
             # Temporary access for testing the menu
             main_dashboard()
